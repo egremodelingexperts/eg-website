@@ -39,13 +39,8 @@ const tileDetail = bathroomGallery.images[0]!;
     />
     <div class="hero-shade"></div>
     <div class="container hero-content">
-      <h1 class="display">
-        Kitchen, Bathroom &amp; Whole-Home Remodeling — Beautiful Spaces, Built to Last
-      </h1>
-      <p>
-        Clear communication, careful craftsmanship, and a cleaner worksite are at the heart of every
-        project. Feel confident in your team as we transform your home.
-      </p>
+      <h1 class="display">Kitchen, Bathroom, &amp; Interior Remodeling in Dallas–Fort Worth</h1>
+      <p>Family-owned business offering exceptional customer service and same-week walkthroughs</p>
       <em
         >All images on this website are authentic photos of projects completed by EG Remodeling
         Experts.</em
@@ -126,35 +121,35 @@ const tileDetail = bathroomGallery.images[0]!;
         </p>
       </div>
       <div class="service-grid">
-        <a class="service-card" href={withBase("/consultation/")}>
+        <a class="service-card" href={withBase("/kitchen-remodeling/")}>
           <Image
             src={kitchenService.src}
-            alt={kitchenService.alt}
+            alt=""
             widths={[420, 720]}
             sizes="(min-width: 768px) 30vw, 100vw"
             format="avif"
           />
           <span>Kitchen Remodeling</span>
         </a>
-        <a class="service-card" href={withBase("/consultation/")}>
+        <a class="service-card" href={withBase("/bathroom-remodeling/")}>
           <Image
             src={bathroomService.src}
-            alt={bathroomService.alt}
+            alt=""
             widths={[420, 720]}
             sizes="(min-width: 768px) 30vw, 100vw"
             format="avif"
           />
           <span>Bathroom Remodeling</span>
         </a>
-        <a class="service-card" href={withBase("/consultation/")}>
+        <a class="service-card" href={withBase("/surfaces-custom-details/")}>
           <Image
             src={flooringService.src}
-            alt={flooringService.alt}
+            alt=""
             widths={[420, 720]}
             sizes="(min-width: 768px) 30vw, 100vw"
             format="avif"
           />
-          <span>Surfaces & Custom Details</span>
+          <span>Surfaces &amp; Custom Details</span>
         </a>
       </div>
     </div>
@@ -303,12 +298,10 @@ const tileDetail = bathroomGallery.images[0]!;
   }
 
   .hero h1 {
-    max-width: 20ch;
+    max-width: 68rem;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1.08;
     text-wrap: balance;
-  }
-
-  .hero h1 {
-    max-width: 850px;
   }
 
   .hero p {

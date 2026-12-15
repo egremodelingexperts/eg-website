@@ -29,15 +29,67 @@ for (const route of routes) {
   });
 }
 
-test("mobile navigation opens, closes with Escape, and exposes primary links", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("header keeps the main links visible and groups the remodeling pages", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Open navigation menu" });
-  await toggle.click();
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  const mobileToggle = page.getByRole("button", { name: /navigation menu/ });
+  const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+
+  if (isMobile) {
+    await expect(navigation).toBeHidden();
+    await mobileToggle.click();
+  } else {
+    await expect(mobileToggle).toBeHidden();
+  }
+
+  await expect(navigation.locator("a:visible, summary:visible")).toHaveText([
+    "Remodeling",
+    "Portfolio",
+    "Reviews",
+    ...(isMobile ? ["Home"] : []),
+    "Call",
+    "Email",
+    "Request Consultation",
+  ]);
+
+  const remodeling = navigation.locator("details");
+  const remodelingToggle = remodeling.locator("summary", { hasText: "Remodeling" });
+  await remodelingToggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(remodeling.getByRole("link")).toHaveText([
+    "Kitchen Remodeling",
+    "Bathroom Remodeling",
+    "Surfaces & Custom Details",
+  ]);
+  await expect(remodeling.getByRole("link", { name: "Kitchen Remodeling" })).toHaveAttribute(
+    "href",
+    "/kitchen-remodeling/",
+  );
+  await expect(remodeling.getByRole("link", { name: "Bathroom Remodeling" })).toHaveAttribute(
+    "href",
+    "/bathroom-remodeling/",
+  );
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
-  await expect(toggle).toBeFocused();
+  await expect(remodeling.getByRole("link")).toHaveCount(0);
+  await expect(remodelingToggle).toBeFocused();
+  await expect(navigation).toBeVisible();
+
+  if (isMobile) {
+    await page.keyboard.press("Escape");
+    await expect(navigation).toBeHidden();
+    await expect(mobileToggle).toBeFocused();
+    await mobileToggle.click();
+  }
+
+  await remodelingToggle.click();
+  await remodeling.getByRole("link", { name: "Surfaces & Custom Details" }).click();
+  await expect(page).toHaveURL(/\/surfaces-custom-details\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Surfaces & Custom Details", level: 1 }),
+  ).toBeVisible();
 });
 
 test("portfolio carousels support controls and keyboard navigation", async ({ page }) => {

@@ -9,9 +9,9 @@ export interface GalleryImage {
 
 export interface Gallery {
   id: string;
-  number: string;
+  number?: string;
   title: string;
-  description: string;
+  description?: string;
   images: GalleryImage[];
   note?: string;
 }

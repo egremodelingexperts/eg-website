@@ -1,0 +1,183 @@
+---
+import patternedBacksplashPhoto from "../../assets/images/backsplash-patterned-tile-behind-range.jpg";
+import borderedBacksplashPhoto from "../../assets/images/backsplash-subway-tile-with-patterned-border.jpg";
+import lightWoodShelvingPhoto from "../../assets/images/cabinet-light-wood-open-shelves.jpg";
+import whiteBathroomCabinetPhoto from "../../assets/images/cabinet-white-bathroom-storage.jpg";
+import glassFrontCabinetsPhoto from "../../assets/images/cabinet-white-glass-front-kitchen.jpg";
+import whiteSinkCabinetPhoto from "../../assets/images/cabinet-white-sink-base.jpg";
+import cabinetInstallationPhoto from "../../assets/images/kitchen-cabinet-installation.jpg";
+import blueAndWhiteCabinetPhoto from "../../assets/images/kitchen-cabinets-blue-and-white.jpg";
+import cabinetRefinishingPhoto from "../../assets/images/portfolio/kitchen/02 - Kitchen refresh featuring freshly painted walls and refinished cabinetry for a polished, updated look.jpg";
+import underCabinetLightingPhoto from "../../assets/images/portfolio/kitchen/03 - Under-cabinet lighting and new laminate flooring for a warm, updated kitchen.jpeg";
+import kitchenIslandPhoto from "../../assets/images/portfolio/kitchen/04 - Under-cabinet lighting and new laminate flooring for a warm, updated kitchen.jpeg";
+import indoorFlooringPhoto from "../../assets/images/portfolio/surfaces/04 - New laminate flooring installed throughout the home for a cohesive, updated look.jpeg";
+import patioFlooringPhoto from "../../assets/images/portfolio/surfaces/05 - New patio flooring installed for an updated outdoor space.jpg";
+import RemodelingPage from "../../layouts/RemodelingPage.astro";
+import { kitchenGallery, type Gallery } from "../../data/galleries";
+
+const kitchenPhoto = kitchenGallery.images[0]!;
+const cabinetPhotos = [
+  {
+    src: cabinetInstallationPhoto,
+    alt: "Light wood cabinets and an island during a kitchen remodel",
+  },
+  {
+    src: blueAndWhiteCabinetPhoto,
+    alt: "White upper cabinets and blue base cabinets around a stainless steel range",
+  },
+  {
+    src: whiteSinkCabinetPhoto,
+    alt: "White base cabinet with brushed metal handles beneath a small sink",
+  },
+  {
+    src: lightWoodShelvingPhoto,
+    alt: "Light wood built-in cabinet with open shelves and lower drawers",
+  },
+  {
+    src: glassFrontCabinetsPhoto,
+    alt: "White glass-front kitchen cabinets above a cooktop beside a stainless steel refrigerator",
+  },
+  {
+    src: whiteBathroomCabinetPhoto,
+    alt: "Tall white bathroom storage cabinet with paneled doors and drawers",
+  },
+];
+const backsplashPhotos = [
+  {
+    src: patternedBacksplashPhoto,
+    alt: "Blue and yellow patterned tile backsplash behind a kitchen range",
+  },
+  {
+    src: borderedBacksplashPhoto,
+    alt: "White subway tile with a multicolored tile border below wood cabinets",
+  },
+];
+const flooringPhotos = [
+  {
+    src: indoorFlooringPhoto,
+    alt: "Wood-look flooring continuing from the kitchen through an arched doorway",
+  },
+  {
+    src: patioFlooringPhoto,
+    alt: "Gray wood-look flooring on a brick patio with a blue door",
+  },
+];
+const kitchenProjects: Gallery = {
+  id: "kitchen-projects",
+  title: "Kitchen Projects",
+  images: [
+    {
+      src: cabinetRefinishingPhoto,
+      alt: "Dark kitchen cabinets beside a stainless steel refrigerator and a kitchen island",
+      caption: "Refinished cabinetry and fresh wall paint",
+    },
+    {
+      src: underCabinetLightingPhoto,
+      alt: "View past the kitchen sink toward the range and illuminated backsplash",
+      caption: "Under-cabinet lighting and new laminate flooring",
+    },
+    {
+      src: kitchenIslandPhoto,
+      alt: "Kitchen island beneath pendant lights with lit counters on both sides",
+      caption: "A second view of the kitchen with under-cabinet lighting",
+    },
+  ],
+};
+
+const sections = [
+  {
+    title: "Cabinet Installation & Refinishing",
+    description: "We can take care of your cabinet project from start to finish.",
+    serviceList: {
+      items: [
+        "Old cabinet removal",
+        "New cabinet installation",
+        "Custom cabinet installation",
+        "Cabinet refinishing",
+      ],
+      closing:
+        "If you’re happy with your cabinets but want a different look, we can refinish them whether they’ve been there for years or were recently installed.",
+    },
+    slideshow: {
+      photos: cabinetPhotos,
+      label: "Cabinet installation and refinishing photos",
+      photoLabel: "cabinet",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Tile Backsplashes",
+    description:
+      "A new tile backsplash can give your kitchen a fresh look and bring your cabinets and countertops together. We install a range of tile styles and patterns:",
+    serviceList: {
+      items: [
+        "Classic subway tile",
+        "Herringbone",
+        "Basketweave",
+        "Stacked tile",
+        "Hexagon tile",
+        "Chevron",
+        "Mesh-mounted mosaic tile",
+      ],
+      closing:
+        "You choose the tile brand and material, and we’ll install it in the pattern you have in mind.",
+    },
+    slideshow: {
+      photos: backsplashPhotos,
+      label: "Tile backsplash photos",
+      photoLabel: "backsplash",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Flooring",
+    description: "A new floor can make your kitchen feel more inviting.",
+    serviceList: {
+      items: ["Vinyl flooring", "Laminate flooring", "Hardwood flooring"],
+      closing:
+        "If we’re remodeling nearby rooms too, we can carry the same flooring through so the spaces feel connected.",
+    },
+    slideshow: {
+      photos: flooringPhotos,
+      label: "Flooring photos",
+      photoLabel: "flooring",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Appliance Installation",
+    description:
+      "We can install the appliances you’ve picked out as part of your kitchen remodel and fit them into your new layout.",
+    serviceList: {
+      items: [
+        {
+          label: "Cooking and baking",
+          text: "We fit ranges with a cooktop and oven in one unit, as well as separate cooktops and wall ovens. We also install microwaves that fit into cabinetry or mount above the range.",
+        },
+        {
+          label: "Refrigeration and ice",
+          text: "We fit refrigerators and separate freezers, plus wine coolers and standalone ice makers.",
+        },
+        {
+          label: "Cleanup and ventilation",
+          text: "We hook up dishwashers, garbage disposals, and trash compactors. We also install range hoods and kitchen exhaust fans.",
+        },
+      ],
+      closing:
+        "We can also install your choice of kitchen light fixtures and fans, along with custom lighting such as under-cabinet lights.",
+    },
+  },
+];
+---
+
+<RemodelingPage
+  title="Kitchen Remodeling"
+  canonicalPath="/kitchen-remodeling/"
+  scopeTitle="What Your Kitchen Remodel Can Include"
+  wideScope
+  description="Complete kitchen remodeling in Fort Worth and across DFW, including cabinet installation and refinishing, tile backsplashes, flooring, and appliance installation."
+  introduction="We take on complete kitchen renovations in Fort Worth and across DFW, bringing cabinetry, flooring, lighting, and finishes together to fit the way you cook and gather. You provide the materials you’ve chosen for your home, and we’ll take care of the rest."
+  heroPhoto={kitchenPhoto}
+  sections={sections}
+  projects={kitchenProjects}
+/>

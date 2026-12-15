@@ -14,10 +14,10 @@ const { gallery, dark = false } = Astro.props;
   <div class="container">
     <div class="gallery-heading">
       <div>
-        <span class="eyebrow">{gallery.number}</span>
-        <h2 class="heading">{gallery.title}</h2>
+        {gallery.number && <span class="eyebrow">{gallery.number}</span>}
+        <h2 class="heading" id={`${gallery.id}-heading`}>{gallery.title}</h2>
       </div>
-      <p>{gallery.description}</p>
+      {gallery.description && <p>{gallery.description}</p>}
     </div>
 
     <div
@@ -27,7 +27,7 @@ const { gallery, dark = false } = Astro.props;
       tabindex="0"
       role="region"
       aria-roledescription="carousel"
-      aria-label={`${gallery.title} project gallery`}
+      aria-labelledby={`${gallery.id}-heading`}
     >
       <div class="slides" aria-live="polite">
         {
@@ -97,11 +97,23 @@ const { gallery, dark = false } = Astro.props;
       <p class="sr-only" data-status>Image 1 of {gallery.images.length}</p>
     </div>
     {gallery.note && <p class="gallery-note">{gallery.note}</p>}
+    {
+      Astro.slots.has("default") && (
+        <div class="gallery-actions">
+          <slot />
+        </div>
+      )
+    }
   </div>
 </section>
 
+<script>
+  import "../scripts/galleryCarousel";
+</script>
+
 <style>
   .gallery-section {
+    scroll-margin-top: 1.25rem;
     padding-block: clamp(5rem, 9vw, 8rem);
     background: var(--color-warm-white);
   }
@@ -240,6 +252,10 @@ const { gallery, dark = false } = Astro.props;
 
   .dots button[aria-current="true"] {
     background: white;
+  }
+
+  .gallery-actions {
+    margin-top: 2rem;
   }
 
   .gallery-note {

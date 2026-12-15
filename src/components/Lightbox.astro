@@ -25,6 +25,8 @@
   const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
   const image = dialog?.querySelector<HTMLImageElement>("[data-lightbox-image]");
   const caption = dialog?.querySelector<HTMLElement>("[data-lightbox-caption]");
+  const previous = dialog?.querySelector<HTMLButtonElement>("[data-lightbox-previous]");
+  const next = dialog?.querySelector<HTMLButtonElement>("[data-lightbox-next]");
   const allTriggers = Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-lightbox-trigger]"),
   );
@@ -44,7 +46,7 @@
     const trigger = triggers[currentIndex];
     const sourceImage = trigger.querySelector<HTMLImageElement>("img");
     if (!sourceImage) return;
-    image.src = sourceImage.currentSrc || sourceImage.src;
+    image.src = trigger.dataset.lightboxSrc || sourceImage.currentSrc || sourceImage.src;
     image.alt = trigger.dataset.lightboxAlt ?? "";
     caption.textContent = trigger.dataset.lightboxAlt ?? "";
   };
@@ -53,18 +55,16 @@
     trigger.addEventListener("click", () => {
       if (!dialog) return;
       triggers = triggersFor(trigger);
+      if (previous) previous.hidden = triggers.length < 2;
+      if (next) next.hidden = triggers.length < 2;
       showImage(triggers.indexOf(trigger));
       dialog.showModal();
     });
   });
 
   dialog?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => dialog.close());
-  dialog
-    ?.querySelector("[data-lightbox-previous]")
-    ?.addEventListener("click", () => showImage(currentIndex - 1));
-  dialog
-    ?.querySelector("[data-lightbox-next]")
-    ?.addEventListener("click", () => showImage(currentIndex + 1));
+  previous?.addEventListener("click", () => showImage(currentIndex - 1));
+  next?.addEventListener("click", () => showImage(currentIndex + 1));
 
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
@@ -147,6 +147,10 @@
   .lightbox-arrow {
     top: 50%;
     transform: translateY(-50%);
+  }
+
+  .lightbox-arrow[hidden] {
+    display: none;
   }
 
   .previous {
