@@ -1,7 +1,9 @@
-export interface NavItem {
+interface NavLink {
   label: string;
   href: string;
 }
+
+type NavItem = NavLink | { label: string; links: NavLink[] };
 
 export interface SiteConfig {
   name: string;
@@ -31,6 +33,14 @@ export const siteConfig: SiteConfig = {
   hours: "Mon–Fri | 8:00 AM–5:00 PM",
   instagram: "https://www.instagram.com/egremodelingexperts/",
   navigation: [
+    {
+      label: "Remodeling",
+      links: [
+        { label: "Kitchen Remodeling", href: "/kitchen-remodeling/" },
+        { label: "Bathroom Remodeling", href: "/bathroom-remodeling/" },
+        { label: "Surfaces & Custom Details", href: "/surfaces-custom-details/" },
+      ],
+    },
     { label: "Portfolio", href: "/portfolio/" },
     { label: "Reviews", href: "/reviews/" },
   ],

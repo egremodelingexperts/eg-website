@@ -1,0 +1,173 @@
+---
+import fireplacePhoto from "../../assets/images/portfolio/surfaces/01 - Complete interior repaint featuring freshly painted walls, trim, and fireplace detailing.png";
+import diningRoomPhoto from "../../assets/images/portfolio/surfaces/03 - Interior refresh featuring freshly painted walls and trim for a bright, updated look.jpeg";
+import laminateFlooringPhoto from "../../assets/images/portfolio/surfaces/04 - New laminate flooring installed throughout the home for a cohesive, updated look.jpeg";
+import patioFlooringPhoto from "../../assets/images/portfolio/surfaces/05 - New patio flooring installed for an updated outdoor space.jpg";
+import backsplashPhoto from "../../assets/images/backsplash-patterned-tile-behind-range.jpg";
+import hexagonFloorPhoto from "../../assets/images/portfolio/bathroom/07 - Custom hexagon floor tile installation for a clean, contemporary look.jpg";
+import builtInShelvingPhoto from "../../assets/images/cabinet-light-wood-open-shelves.jpg";
+import bathroomStoragePhoto from "../../assets/images/cabinet-white-bathroom-storage.jpg";
+import type { Gallery } from "../../data/galleries";
+import RemodelingPage from "../../layouts/RemodelingPage.astro";
+
+const fireplace = {
+  src: fireplacePhoto,
+  alt: "Living room with freshly painted walls and trim around an ornate fireplace",
+  caption: "Fresh paint, trim, and fireplace detailing",
+};
+
+const laminateFlooring = {
+  src: laminateFlooringPhoto,
+  alt: "Wood-look flooring continuing from the kitchen through arched doorways",
+  caption: "New flooring carried through adjoining rooms",
+};
+
+const builtInShelving = {
+  src: builtInShelvingPhoto,
+  alt: "Light wood built-in cabinet with open shelves and lower drawers",
+  caption: "Built-in shelving and drawer storage",
+};
+
+const sections = [
+  {
+    title: "Flooring",
+    description:
+      "New flooring can make a room feel warmer or help adjoining rooms feel more connected.",
+    serviceList: {
+      items: ["Tile flooring", "Vinyl flooring", "Laminate flooring", "Hardwood flooring"],
+      closing:
+        "We’ll plan the transitions where your new flooring meets the floors in nearby rooms.",
+    },
+    slideshow: {
+      photos: [
+        laminateFlooring,
+        {
+          src: patioFlooringPhoto,
+          alt: "Gray wood-look flooring on a brick patio with a blue door",
+        },
+      ],
+      label: "Flooring project photos",
+      photoLabel: "flooring",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Tile & Backsplashes",
+    description:
+      "Our tile installation services include kitchen backsplashes, shower walls, tub surrounds, and tile flooring for bathrooms and other rooms throughout your home.",
+    serviceList: {
+      items: [
+        "Classic subway tile",
+        "Herringbone",
+        "Basketweave",
+        "Stacked tile",
+        "Hexagon tile",
+        "Chevron",
+        "Mesh-mounted mosaic tile",
+      ],
+      closing:
+        "Pick the tile brand and material you like, and we’ll install it in the layout you choose.",
+    },
+    slideshow: {
+      photos: [
+        {
+          src: backsplashPhoto,
+          alt: "Blue and yellow patterned tile backsplash behind a kitchen range",
+        },
+        { src: hexagonFloorPhoto, alt: "Dark hexagon floor tile between a vanity and a shower" },
+      ],
+      label: "Tile and backsplash photos",
+      photoLabel: "tile",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Painting & Trim",
+    description:
+      "We offer painting, trim work, and surface finishes for the inside and outside of your home. Whether you’re refreshing a single room or giving your exterior a new look, we can help with the details that bring it together.",
+    serviceList: {
+      items: [
+        {
+          label: "Trim installation and finishing",
+          text: "We install crown molding, baseboards, doorway and fireplace trim, and custom molding designs on walls. We caulk the joints, fill nail holes with putty, and paint the trim for a smooth finish.",
+        },
+        {
+          label: "Interior painting",
+          text: "We paint walls, cabinets, vanities, doors, and trim.",
+        },
+        {
+          label: "Exterior painting and trim",
+          text: "We paint home exteriors and install and paint exterior trim.",
+        },
+        {
+          label: "Fence painting and staining",
+          text: "We can refresh your fence with paint or stain.",
+        },
+        {
+          label: "Garage floor epoxy",
+          text: "We apply epoxy coatings to give garage floors a clean, finished look.",
+        },
+      ],
+      closing:
+        "Have another surface in mind? Tell us what you’d like painted, and we’ll talk through the options.",
+    },
+    slideshow: {
+      photos: [
+        fireplace,
+        {
+          src: diningRoomPhoto,
+          alt: "Dining room with freshly painted walls and white trim beside a staircase",
+        },
+      ],
+      label: "Interior painting and trim photos",
+      photoLabel: "paint and trim",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Custom Built-ins & Storage",
+    description:
+      "Built-in shelves and cabinets can make better use of the space you have and give everyday items a place. We can install new built-ins or give the ones you already have a fresh finish.",
+    serviceList: {
+      items: [
+        "Removal of existing built-in shelves and cabinets",
+        "Custom built-in shelving installation",
+        "Installation of built-in cabinets and drawers",
+        "Refinishing existing built-ins",
+      ],
+      closing:
+        "We can pair open shelves for the things you want to display with closed cabinets for the things you’d like tucked away.",
+    },
+    slideshow: {
+      photos: [
+        builtInShelving,
+        {
+          src: bathroomStoragePhoto,
+          alt: "Tall white bathroom storage cabinet with paneled doors and drawers",
+        },
+      ],
+      label: "Built-in shelving and storage photos",
+      photoLabel: "built-in",
+      largePreview: true,
+    },
+  },
+];
+
+const projects: Gallery = {
+  id: "surfaces-projects",
+  title: "Surfaces & Finish Projects",
+  images: [fireplace, laminateFlooring, builtInShelving],
+};
+---
+
+<RemodelingPage
+  title="Surfaces & Custom Details"
+  canonicalPath="/surfaces-custom-details/"
+  scopeTitle="What Your Project Can Include"
+  wideScope
+  description="Flooring, tile, interior painting, trim, and custom built-ins in Fort Worth and across Dallas–Fort Worth."
+  introduction="New floors, fresh paint, and built-ins can change how a room feels and how you use it. We help you bring those details together, whether you’re refreshing one room or carrying the same finishes through several. You provide the materials you’ve chosen for your home, and we’ll take care of the rest."
+  heroPhoto={fireplace}
+  sections={sections}
+  projects={projects}
+/>

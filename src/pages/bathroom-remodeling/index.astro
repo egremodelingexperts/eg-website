@@ -1,0 +1,177 @@
+---
+import grayGlassShowerPhoto from "../../assets/images/bathroom-gray-tile-shower-with-glass-door.jpg";
+import grayTileTubPhoto from "../../assets/images/bathroom-gray-tile-tub-surround.jpg";
+import greenTileTubPhoto from "../../assets/images/bathroom-green-tile-tub-surround.jpg";
+import windowShowerPhoto from "../../assets/images/bathroom-tiled-shower-with-window.jpg";
+import benchShowerPhoto from "../../assets/images/bathroom-walk-in-shower-with-bench.jpg";
+import paintedVanityPhoto from "../../assets/images/portfolio/bathroom/00 - Bathroom renovation featuring a new shower, floor tile and painted cabinetry, with fresh paint and electrical updates.jpeg";
+import glassDoorShowerPhoto from "../../assets/images/portfolio/bathroom/00 - Bathroom renovation featuring a new shower, floor tile and painted cabinetry, with fresh paint and electrical updates.jpg";
+import tiledTubPhoto from "../../assets/images/portfolio/bathroom/00 - Modern bathroom renovation with custom tile work, fresh paint, and a redesigned layout for a more spacious feel.jpg";
+import blueTileShowerPhoto from "../../assets/images/portfolio/bathroom/01 - Custom walk-in shower featuring premium tile work and designer finishes.jpg";
+import customVanityPhoto from "../../assets/images/portfolio/bathroom/02 - Complete bathroom update with fresh paint, new tile flooring, a custom vanity, and modern lighting.jpg";
+import patternedFloorPhoto from "../../assets/images/portfolio/bathroom/03 - Bathroom renovation with fresh paint, new floor tile, and a new vanity.jpg";
+import doubleVanityPhoto from "../../assets/images/portfolio/bathroom/05 - Bathroom renovation with fresh paint, new floor tile, and a new vanity.jpg";
+import tubAndVanityPhoto from "../../assets/images/portfolio/bathroom/06 - Complete bathroom refresh featuring fresh paint, new floor tile, a tiled tub surround, and a new vanity.jpg";
+import hexagonFloorPhoto from "../../assets/images/portfolio/bathroom/07 - Custom hexagon floor tile installation for a clean, contemporary look.jpg";
+import walkInShowerPhoto from "../../assets/images/portfolio/bathroom/08 - Complete walk-in shower built from scratch for a refreshed, custom look.jpg";
+import RemodelingPage from "../../layouts/RemodelingPage.astro";
+import type { Gallery } from "../../data/galleries";
+
+const sections = [
+  {
+    title: "Shower & Tub Updates",
+    description:
+      "A shower or tub should feel comfortable and easy to use every day. We can update yours to better fit the way you use your bathroom.",
+    serviceList: {
+      items: [
+        {
+          label: "Tub-to-shower conversions",
+          text: "Replace your existing bathtub with a walk-in shower.",
+        },
+        {
+          label: "Tile for tubs and showers",
+          text: "Add a tile surround to a new or existing tub, or replace the tile in your current tub or shower area.",
+        },
+        {
+          label: "New bathtub installation",
+          text: "We install standard built-in tubs and freestanding tubs.",
+        },
+        {
+          label: "Showers designed for aging in place",
+          text: "Plan a shower with easier entry and a layout that suits your daily routine.",
+        },
+      ],
+      closing:
+        "We’ll talk through what would make your bathroom more comfortable and help you choose an update that fits your home.",
+    },
+    slideshow: {
+      photos: [
+        { src: grayGlassShowerPhoto, alt: "Gray tiled shower with a glass door and gold-toned hardware" },
+        { src: grayTileTubPhoto, alt: "White bathtub with gray wall tile and matte black fixtures" },
+        { src: greenTileTubPhoto, alt: "White bathtub with a green tile surround" },
+        { src: benchShowerPhoto, alt: "Walk-in shower with a built-in bench and a recessed shelf" },
+        { src: windowShowerPhoto, alt: "Tiled shower with a high window and recessed shelves" },
+        { src: glassDoorShowerPhoto, alt: "Beige tiled shower with a sliding glass door" },
+        { src: tiledTubPhoto, alt: "White subway tile tub surround with two recessed shelves" },
+        { src: blueTileShowerPhoto, alt: "Walk-in shower with a blue tile accent wall and gold-toned fixtures" },
+        { src: walkInShowerPhoto, alt: "Marble-look shower walls with a hexagon tile floor" },
+      ],
+      label: "Shower and tub surround photos",
+      photoLabel: "shower and tub",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Vanities & Storage",
+    description:
+      "A vanity with the right storage can make mornings easier. We can take care of your bathroom vanity and cabinet updates from start to finish.",
+    serviceList: {
+      items: [
+        "Removal of old vanities and cabinets",
+        "Installation of new vanities and cabinets",
+        "Custom vanity and built-in storage installation",
+        "Vanity and cabinet refinishing",
+      ],
+      closing:
+        "If your vanity or cabinets already give you the storage you need, we can refinish them to give your bathroom a fresh look.",
+    },
+    slideshow: {
+      photos: [
+        { src: paintedVanityPhoto, alt: "White double vanity with dark faucets and a framed mirror" },
+        { src: customVanityPhoto, alt: "White double vanity with drawer storage below a lighted mirror" },
+        { src: doubleVanityPhoto, alt: "White double vanity with metal drawer pulls above patterned floor tile" },
+      ],
+      label: "Bathroom vanity and storage photos",
+      photoLabel: "vanity",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Tile & Flooring",
+    description:
+      "A new tile floor can give even a small bathroom some personality. We install tile on bathroom floors and walls, including shower walls and tub surrounds.",
+    serviceList: {
+      items: [
+        "Classic subway tile",
+        "Herringbone",
+        "Basketweave",
+        "Stacked tile",
+        "Hexagon tile",
+        "Chevron",
+        "Mesh-mounted mosaic tile",
+      ],
+      closing:
+        "You choose the tile brand and material, and we’ll install it in the pattern you have in mind for your bathroom.",
+    },
+    slideshow: {
+      photos: [
+        { src: patternedFloorPhoto, alt: "Patterned floor tile beside a white bathroom vanity" },
+        { src: hexagonFloorPhoto, alt: "Dark hexagon floor tile between a vanity and a shower" },
+      ],
+      label: "Bathroom tile and flooring photos",
+      photoLabel: "tile",
+      largePreview: true,
+    },
+  },
+  {
+    title: "Lighting & Fixtures",
+    description:
+      "Good lighting and well-placed fixtures make your bathroom easier to use every day. We can update those details as part of your remodel.",
+    serviceList: {
+      items: [
+        {
+          label: "Bathroom lighting",
+          text: "We install vanity lights, ceiling fixtures, and lighted mirrors to brighten the room. We can also add custom lighting, such as under-cabinet lights for a soft glow.",
+        },
+        {
+          label: "Plumbing fixtures",
+          text: "We can update sinks, vanity faucets, showerheads, and tub fixtures to match your bathroom.",
+        },
+        {
+          label: "Ventilation",
+          text: "We can install or replace bathroom exhaust fans to help clear steam after a shower.",
+        },
+      ],
+      closing:
+        "You choose the fixtures and finishes you like, and we’ll coordinate the electrical and plumbing work included in your remodel.",
+    },
+  },
+];
+
+const bathroomProjects: Gallery = {
+  id: "bathroom-projects",
+  title: "Bathroom Projects",
+  images: [
+    {
+      src: paintedVanityPhoto,
+      alt: "Double vanity and a walk-in shower in a bathroom with blue-gray walls",
+      caption: "New shower, floor tile, and painted cabinetry",
+    },
+    {
+      src: tubAndVanityPhoto,
+      alt: "Built-in bathtub beside a white vanity and light floor tile",
+      caption: "Tiled tub surround, new vanity, and floor tile",
+    },
+    {
+      src: walkInShowerPhoto,
+      alt: "Walk-in shower with light patterned tile and a recessed shelf",
+      caption: "Walk-in shower with a recessed shelf",
+    },
+  ],
+};
+---
+
+<RemodelingPage
+  title="Bathroom Remodeling"
+  canonicalPath="/bathroom-remodeling/"
+  scopeTitle="What Your Bathroom Remodel Can Include"
+  wideScope
+  description="Explore bathroom remodeling in Fort Worth and across DFW, including walk-in showers, tiled tub surrounds, vanities, flooring, and fixtures."
+  introduction="We remodel bathrooms in Fort Worth and across DFW, from walk-in showers and tile floors to vanities that give you more room to get ready. You provide the materials you’ve chosen for your bathroom, and we’ll take care of the rest."
+  heroPhoto={{
+    src: grayGlassShowerPhoto,
+    alt: "Gray tiled shower with a glass door and gold-toned hardware",
+  }}
+  sections={sections}
+  projects={bathroomProjects}
+/>

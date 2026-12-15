@@ -218,7 +218,8 @@ const hasForm = Boolean(
   iframe {
     display: block;
     width: 100%;
-    min-height: 62rem;
+    /* Size for the longest Google Forms step so the surrounding page handles scrolling. */
+    height: 92rem;
     border: 0;
     background: var(--color-warm-white);
   }
@@ -303,6 +304,10 @@ const hasForm = Boolean(
   @media (max-width: 560px) {
     .consultation-hero {
       min-height: 29rem;
+    }
+
+    iframe {
+      height: 100rem;
     }
 
     .form-pending {

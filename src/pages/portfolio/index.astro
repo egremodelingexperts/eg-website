@@ -1,9 +1,47 @@
 ---
+import grayGlassShowerPhoto from "../../assets/images/bathroom-gray-tile-shower-with-glass-door.jpg";
+import grayTileTubPhoto from "../../assets/images/bathroom-gray-tile-tub-surround.jpg";
+import greenTileTubPhoto from "../../assets/images/bathroom-green-tile-tub-surround.jpg";
+import windowShowerPhoto from "../../assets/images/bathroom-tiled-shower-with-window.jpg";
+import benchShowerPhoto from "../../assets/images/bathroom-walk-in-shower-with-bench.jpg";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GalleryCarousel from "../../components/GalleryCarousel.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import ContactBand from "../../components/ContactBand.astro";
-import { galleries } from "../../data/galleries";
+import { bathroomGallery, kitchenGallery, surfacesGallery } from "../../data/galleries";
+import { withBase } from "../../utils/paths";
+
+const bathroomPortfolio = {
+  ...bathroomGallery,
+  images: [
+    {
+      src: grayGlassShowerPhoto,
+      caption: "Gray tiled shower with gold-toned hardware",
+      alt: "Gray tiled shower with a sliding glass door and a scalloped tile niche",
+    },
+    {
+      src: grayTileTubPhoto,
+      caption: "Gray tile tub surround with matte black fixtures",
+      alt: "White bathtub with gray wall tile, a recessed shelf, and matte black fixtures",
+    },
+    {
+      src: greenTileTubPhoto,
+      caption: "Green tile tub surround",
+      alt: "White bathtub surrounded by glossy green tile with gold-toned fixtures",
+    },
+    {
+      src: benchShowerPhoto,
+      caption: "Walk-in shower with a built-in bench",
+      alt: "Light tiled shower with a built-in bench and a recessed shelf",
+    },
+    {
+      src: windowShowerPhoto,
+      caption: "Tiled shower with a high window and recessed shelves",
+      alt: "Tiled shower with a high window, two recessed shelves, and a hexagon tile floor",
+    },
+    ...bathroomGallery.images,
+  ],
+};
 ---
 
 <BaseLayout
@@ -22,9 +60,27 @@ import { galleries } from "../../data/galleries";
     </div>
   </section>
 
-  <GalleryCarousel gallery={galleries[0]} />
-  <GalleryCarousel gallery={galleries[1]} dark />
-  <GalleryCarousel gallery={galleries[2]} />
+  <GalleryCarousel gallery={kitchenGallery}>
+    <a class="button button-outline portfolio-service-link" href={withBase("/kitchen-remodeling/")}>
+      Explore Kitchen Remodeling Services
+    </a>
+  </GalleryCarousel>
+  <GalleryCarousel gallery={bathroomPortfolio} dark>
+    <a
+      class="button button-outline portfolio-service-link portfolio-service-link-dark"
+      href={withBase("/bathroom-remodeling/")}
+    >
+      Explore Bathroom Remodeling Services
+    </a>
+  </GalleryCarousel>
+  <GalleryCarousel gallery={surfacesGallery}>
+    <a
+      class="button button-outline portfolio-service-link"
+      href={withBase("/surfaces-custom-details/")}
+    >
+      Explore Surfaces &amp; Custom Details
+    </a>
+  </GalleryCarousel>
 
   <ContactBand
     dark={false}
@@ -33,40 +89,6 @@ import { galleries } from "../../data/galleries";
   />
   <Lightbox />
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
-    const slides = Array.from(carousel.querySelectorAll<HTMLElement>("[data-slide]"));
-    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>("[data-dot]"));
-    const status = carousel.querySelector<HTMLElement>("[data-status]");
-    let current = 0;
-
-    const show = (index: number) => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        slide.hidden = slideIndex !== current;
-      });
-      dots.forEach((dot, dotIndex) => {
-        dot.setAttribute("aria-current", String(dotIndex === current));
-      });
-      if (status) status.textContent = `Image ${current + 1} of ${slides.length}`;
-    };
-
-    carousel.querySelector("[data-previous]")?.addEventListener("click", () => show(current - 1));
-    carousel.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
-    dots.forEach((dot, index) => dot.addEventListener("click", () => show(index)));
-    carousel.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        show(current - 1);
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        show(current + 1);
-      }
-    });
-  });
-</script>
 
 <style>
   .portfolio-intro {
@@ -82,4 +104,24 @@ import { galleries } from "../../data/galleries";
     line-height: 1.7;
   }
 
+  .portfolio-service-link {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .portfolio-service-link-dark:hover {
+    border-color: var(--color-warm-white);
+    background: var(--color-warm-white);
+    color: var(--color-navy);
+  }
+
+  .portfolio-service-link-dark:focus-visible {
+    outline-color: var(--color-bronze-light);
+  }
+
+  @media (max-width: 390px) {
+    :global(#bathrooms .dots) {
+      gap: 0.4rem;
+    }
+  }
 </style>
