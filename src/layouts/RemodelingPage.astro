@@ -20,11 +20,12 @@ interface Props {
   heroPhoto: Photo;
   sections: {
     title: string;
-    description: string;
+    description: string | string[];
     serviceList?: { items: (string | { label: string; text: string })[]; closing: string };
     slideshow?: ComponentProps<typeof ScopeSlideshow>;
   }[];
   projects: Gallery;
+  projectPhotoOptions?: { first?: GalleryImage; exclude?: Photo["src"][] };
 }
 
 const {
@@ -37,7 +38,61 @@ const {
   heroPhoto,
   sections,
   projects,
+  projectPhotoOptions,
 } = Astro.props;
+
+const serviceSections: Props["sections"] = [
+  ...sections,
+  {
+    title: "Post-Remodel & Home Cleaning",
+    description: [
+      "Even with careful prep, a little remodeling dust can reach other rooms. We can handle the cleanup so you can get straight to enjoying your new space.",
+      "We offer whole-home cleaning after a remodel or as a standalone service, covering every room from the kitchen and bathrooms to bedrooms and living areas.",
+    ],
+    serviceList: {
+      items: [
+        {
+          label: "Dusting and wipe-downs",
+          text: "We dust blinds, ceiling fans, cabinets, and the things you keep on your shelves, then wipe down surfaces throughout your home.",
+        },
+        {
+          label: "Floors and carpets",
+          text: "We deep clean all types of flooring, including carpet.",
+        },
+        {
+          label: "Kitchen cleaning",
+          text: "We give your kitchen a thorough clean, from the microwave and fridge to the sink, countertops, and cabinets.",
+        },
+        {
+          label: "Bathroom cleaning",
+          text: "We clean your bathrooms, including the toilets, showers, and sinks.",
+        },
+      ],
+      closing: "Tell us what you’d like cleaned, and we’ll talk through the details with you.",
+    },
+  },
+];
+
+const photosBySource = new Map<string, GalleryImage>();
+if (projectPhotoOptions?.first) {
+  const photo = projectPhotoOptions.first;
+  photosBySource.set(photo.src.src, photo);
+}
+for (const { slideshow } of sections) {
+  for (const photo of slideshow?.photos ?? []) {
+    photosBySource.set(photo.src.src, { ...photo, caption: photo.alt });
+  }
+}
+for (const photo of projects.images) {
+  // Updating a photo preserves its position and keeps the original gallery caption.
+  photosBySource.set(photo.src.src, photo);
+}
+
+const excludedSources = new Set(projectPhotoOptions?.exclude?.map((image) => image.src));
+const projectGallery = {
+  ...projects,
+  images: [...photosBySource.values()].filter((photo) => !excludedSources.has(photo.src.src)),
+};
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
@@ -74,7 +129,7 @@ const {
       <h2 class="heading" id="remodeling-scope-heading">{scopeTitle}</h2>
       <div class="remodeling-scope">
         {
-          sections.map((section) => (
+          serviceSections.map((section) => (
             <details name="remodeling-scope">
               <summary class="subheading">
                 <span>{section.title}</span>
@@ -88,7 +143,12 @@ const {
                 ]}
               >
                 <div class="scope-description">
-                  <p>{section.description}</p>
+                  {(typeof section.description === "string"
+                    ? [section.description]
+                    : section.description
+                  ).map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
                   {section.serviceList && (
                     <>
                       <ul>
@@ -119,7 +179,7 @@ const {
   </section>
 
   <div class="remodeling-projects">
-    <GalleryCarousel gallery={projects}>
+    <GalleryCarousel gallery={projectGallery}>
       <a class="button button-outline" href={withBase("/portfolio/")}>View Full Portfolio</a>
     </GalleryCarousel>
   </div>
@@ -225,6 +285,10 @@ const {
     margin: 0;
   }
 
+  .scope-description p + p {
+    margin-top: 0.75rem;
+  }
+
   .scope-description ul {
     margin-block: 0.75rem;
     padding-inline-start: 1.25rem;
@@ -300,9 +364,25 @@ const {
       padding: 0.5rem 0.75rem;
     }
 
+    .remodeling-projects :global(.gallery-section .carousel) {
+      display: grid;
+      grid-template-areas:
+        "photos"
+        "dots";
+    }
+
+    .remodeling-projects :global(.gallery-section :is(.slides, .carousel-arrow)) {
+      grid-area: photos;
+    }
+
     .remodeling-projects :global(.gallery-section .dots) {
-      bottom: 0.125rem;
+      position: static;
+      grid-area: dots;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 0;
+      background: var(--color-navy);
+      transform: none;
     }
 
     .remodeling-projects :global(.gallery-section .dots button) {
